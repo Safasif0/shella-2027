@@ -34,8 +34,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 <section><h2 class="script" style="font-size:44px">One more thing</h2><p dir="rtl">دليل إننا ناس عاقلة جدًا 😂</p><video src="laugh.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video><p dir="rtl">ودليل تاني 👇</p><img class="proof" src="p15.jpg" alt=""></section>
 <style>.ex{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:640px}.ex{align-items:center}.ex img{width:230px;height:auto;border:7px solid var(--cream);rotate:-4deg}.ex img:nth-child(2){rotate:3deg}</style>
 <section><h2 class="script" style="font-size:44px">Bonus</h2><p dir="rtl">صور ملهاش شهر، بس ليها مكان</p><div class="ex"><img src="p9.jpg" alt="" loading="lazy"><img src="p12.jpg" alt="" loading="lazy"><img src="p10.jpg" alt=""></div></section>
-<style>#mine p{font:400 18px/2.2 Cairo,sans-serif;white-space:pre-line}#mine .note{background:var(--cream);color:var(--wine);border-radius:12px;padding:28px 22px;width:min(360px,92vw)}#shots{display:flex;flex-direction:column;gap:14px;align-items:center}#shots img,#shots video{width:min(340px,90vw);border:8px solid var(--cream)}.empty{border:2px dashed var(--rose);border-radius:8px;width:260px;padding:60px 10px;color:var(--rose)}</style>
-<section id="mine"><h2 class="script" style="font-size:44px">Just for you</h2><h3 id="myname" dir="auto"></h3><div class="note"><p id="mytext" dir="rtl"></p></div><div id="shots"></div></section>
+<style>#mine p{font:400 18px/2.2 Cairo,sans-serif;white-space:pre-line}#mine .note{background:var(--cream);color:var(--wine);border-radius:12px;padding:28px 22px;width:min(360px,92vw)}#reply{display:flex;flex-direction:column;gap:12px;align-items:center;width:min(360px,92vw)}#msg{width:100%;font:400 16px Cairo,sans-serif;padding:14px;border-radius:12px;border:0;background:var(--cream);color:var(--wine)}#send{font:700 16px Cairo,sans-serif;background:var(--cream);color:var(--wine);border-radius:99px;padding:12px 26px;text-decoration:none}#shots{display:flex;flex-direction:column;gap:14px;align-items:center}#shots img,#shots video{width:min(340px,90vw);border:8px solid var(--cream)}.empty{border:2px dashed var(--rose);border-radius:8px;width:260px;padding:60px 10px;color:var(--rose)}</style>
+<section id="mine"><h2 class="script" style="font-size:44px">Just for you</h2><h3 id="myname" dir="auto"></h3><div class="note"><p id="mytext" dir="rtl"></p></div><div id="shots"></div><div id="reply" dir="rtl"><p>اكتبلي رسالة 💌</p><textarea id="msg" rows="4" placeholder="اكتب هنا..."></textarea><a id="send" target="_blank" rel="noopener">ابعت على واتساب</a></div></section>
 <section><p class="script" style="font-size:30px;color:var(--rose)">Made with love for you</p><h2 style="font-size:46px">Welcome 2027</h2><p dir="rtl">ولسه الصور الجاية أكتر</p></section>
 </main>
 <script>
@@ -46,7 +46,7 @@ function draw(){cx.clearRect(0,0,cv.width,cv.height);bits=bits.filter(b=>b.y<cv.
 let open=false;function reveal(){if(open)return;open=true;clearInterval(t);$('count').hidden=true;$('main').hidden=false;scrollTo(0,0);boom()}
 function tick(){let r=Math.max(0,target-Date.now())/1000|0;for(const[k,v]of[['d',r/86400],['h',r/3600%24],['m',r/60%60],['s',r%60]])$(k).textContent=String(v|0).padStart(2,'0');if(!r)reveal()}
 let t;
-const VAULT={"seif": {"name": "Seif Tomm", "s": "zqcG6APAJHI+KIeKQG0Kmw==", "i": "mjJFMUoWhupIue2k"}, "amira": {"name": "Amira", "s": "WT4Y3xGuFG7H+B8Z+PYgjg==", "i": "waSJy+Zij511yWDF"}, "habiba": {"name": "Habiba", "s": "GHa1ohaxZ2y4BAS4WjkJqg==", "i": "hqCQfDBEYU7NSW1/"}, "hala": {"name": "Hala", "s": "ch1WEWT+qo0505RNwcA6oQ==", "i": "AS8E9lueDVlIOPwu"}, "kareem": {"name": "كريم", "s": "C6GVRkAryIRbvlZI4fv5ww==", "i": "2CwtyjILBYyBTxG5"}},raw=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+const VAULT={"seif": {"name": "Seif Tomm", "s": "eJi+YCheRPz9GE8pUwvDAw==", "i": "f2JsFyVQjH7atonE"}, "amira": {"name": "Amira", "s": "LEs7Dost18TpBhd3rwNNGQ==", "i": "Mj9A8K9QxzSYG9bp"}, "habiba": {"name": "Habiba", "s": "3UjxTL2EP2xmz+vjKHFt0g==", "i": "BmwZggJI+adqHFH1"}, "hala": {"name": "Hala", "s": "gmr66xtPp4rr8nT4FRdmBQ==", "i": "LwU9qRBP66C7StNm"}, "kareem": {"name": "كريم", "s": "E84ACqnG9Wz86gF22TY2nA==", "i": "V+YlZ3MA7saUaExu"}},raw=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
 for(const[k,v]of Object.entries(VAULT))$('who').add(new Option(v.name,k));
 $('login').onsubmit=async e=>{e.preventDefault();const v=VAULT[$('who').value];$('err').textContent='لحظة...';
 try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode($('pw').value.trim().toLowerCase()),'PBKDF2',false,['deriveKey']);
@@ -56,6 +56,7 @@ const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'A
 $('myname').textContent=v.name;$('mytext').textContent=d.text;
 $('shots').replaceChildren(...(d.photos.length?d.photos.map(src=>Object.assign(new Image(),{src,alt:''})):[Object.assign(document.createElement('div'),{className:'empty',textContent:'📷 صورنا هتيجي هنا'})]));
 for(const src of d.videos||[])$('shots').append(Object.assign(document.createElement('video'),{src,controls:true,playsInline:true}));
+const link=()=>{$('send').href='https://wa.me/'+d.wa+'?text='+encodeURIComponent('من '+v.name+':\n'+$('msg').value)};$('msg').oninput=link;link();
 $('gate').hidden=true;$('count').hidden=false;t=setInterval(tick,1000);tick()}
 catch{$('err').textContent='الباسورد غلط، جرب تاني'}};
 $('env').onclick=()=>{$('env').style.display='none';$('letter').style.display='block';boom()};
