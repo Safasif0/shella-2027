@@ -46,13 +46,15 @@ function draw(){cx.clearRect(0,0,cv.width,cv.height);bits=bits.filter(b=>b.y<cv.
 let open=false;function reveal(){if(open)return;open=true;clearInterval(t);$('count').hidden=true;$('main').hidden=false;scrollTo(0,0);boom()}
 function tick(){let r=Math.max(0,target-Date.now())/1000|0;for(const[k,v]of[['d',r/86400],['h',r/3600%24],['m',r/60%60],['s',r%60]])$(k).textContent=String(v|0).padStart(2,'0');if(!r)reveal()}
 let t;
-const VAULT={"seif": {"name": "Seif Tomm", "s": "THPNbp+RYivAM0X1MgrArA==", "i": "goDB3iZ/oQtBectx"}, "amira": {"name": "Amira", "s": "RrcjYVp0v9wQRrZ3/1QRTg==", "i": "psVEt6EqJYxnBqYC"}, "habiba": {"name": "Habiba", "s": "PibZylqFy4CryEjuYC53xQ==", "i": "rGw4kZ68NRpCnW+d"}, "hala": {"name": "Hala", "s": "HMbHsQ8uHHtS3At8O7L4Iw==", "i": "sFAl+Ixp/6y6BKxJ"}, "kareem": {"name": "كريم", "s": "7d/UBxSWdHUZrLL6mFI17w==", "i": "1DWWvhVZidVs+gBg"}},raw=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+const VAULT={"seif": {"name": "Seif Tomm"}, "amira": {"name": "Amira"}, "habiba": {"name": "Habiba"}, "hala": {"name": "Hala"}, "kareem": {"name": "كريم"}},raw=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
 for(const[k,v]of Object.entries(VAULT))$('who').add(new Option(v.name,k));
+const AR={'ش':'a','لا':'b','ؤ':'c','ي':'d','ث':'e','ب':'f','ل':'g','ا':'h','ه':'i','ت':'j','ن':'k','م':'l','ة':'m','ى':'n','خ':'o','ح':'p','ض':'q','ق':'r','س':'s','ف':'t','ع':'u','ر':'v','ص':'w','ء':'x','غ':'y','ئ':'z'};
+const latin=p=>p.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/لا|ﻻ|[ء-ي]/g,c=>AR[c==='ﻻ'?'لا':c]||c).replace(/\s/g,'').toLowerCase();
 $('login').onsubmit=async e=>{e.preventDefault();const v=VAULT[$('who').value];$('err').textContent='لحظة...';
-try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode($('pw').value.trim().toLowerCase()),'PBKDF2',false,['deriveKey']);
-const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:raw(v.s),iterations:200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
-const box=await(await fetch('vault-'+$('who').value+'.json')).json();
-const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw(v.i)},key,raw(box.d))));
+let box;try{const r=await fetch('vault-'+$('who').value+'.json',{cache:'no-cache'});if(!r.ok)throw 0;box=await r.json()}catch{$('err').textContent='النت فيه مشكلة، جرب تاني';return}
+try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(latin($('pw').value)),'PBKDF2',false,['deriveKey']);
+const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:raw(box.s),iterations:200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw(box.i)},key,raw(box.d))));
 $('myname').textContent=v.name;$('mytext').textContent=d.text;
 $('shots').replaceChildren(...(d.photos.length?d.photos.map(src=>Object.assign(new Image(),{src,alt:''})):[Object.assign(document.createElement('div'),{className:'empty',textContent:'📷 صورنا هتيجي هنا'})]));
 for(const src of d.videos||[])$('shots').append(Object.assign(document.createElement('video'),{src,controls:true,playsInline:true}));
