@@ -46,7 +46,7 @@ function draw(){cx.clearRect(0,0,cv.width,cv.height);bits=bits.filter(b=>b.y<cv.
 let open=false;function reveal(){if(open)return;open=true;clearInterval(t);$('count').hidden=true;$('main').hidden=false;scrollTo(0,0);boom()}
 function tick(){let r=Math.max(0,target-Date.now())/1000|0;for(const[k,v]of[['d',r/86400],['h',r/3600%24],['m',r/60%60],['s',r%60]])$(k).textContent=String(v|0).padStart(2,'0');if(!r)reveal()}
 let t;
-const VAULT={"seif": {"name": "Seif Tomm"}, "amira": {"name": "Amira"}, "habiba": {"name": "Habiba"}, "hala": {"name": "Hala"}, "kareem": {"name": "كريم"}, "arwa": {"name": "Arwa"}},raw=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+const VAULT={"seif": {"name": "Seif Tomm"}, "amira": {"name": "Amira"}, "habiba": {"name": "Habiba"}, "hala": {"name": "Hala"}, "kareem": {"name": "كريم"}, "arwa": {"name": "Arwa"}, "fatma-saleh": {"name": "Fatma Saleh"}, "omar": {"name": "Omar Srour"}, "roaa-tarek": {"name": "Roaa Tarek"}, "jana": {"name": "Jana Mabrouk"}, "fatma-mazrou": {"name": "Fatma Mazrou"}, "roaa-behiry": {"name": "Roaa Behiry"}},raw=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
 for(const[k,v]of Object.entries(VAULT))$('who').add(new Option(v.name,k));
 const AR={'ش':'a','لا':'b','ؤ':'c','ي':'d','ث':'e','ب':'f','ل':'g','ا':'h','ه':'i','ت':'j','ن':'k','م':'l','ة':'m','ى':'n','خ':'o','ح':'p','ض':'q','ق':'r','س':'s','ف':'t','ع':'u','ر':'v','ص':'w','ء':'x','غ':'y','ئ':'z'};
 const latin=p=>p.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/لا|ﻻ|[ء-ي]/g,c=>AR[c==='ﻻ'?'لا':c]||c).replace(/\s/g,'').toLowerCase();
@@ -56,7 +56,7 @@ try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(lati
 const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:raw(box.s),iterations:200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
 const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw(box.i)},key,raw(box.d))));
 document.querySelectorAll('#main>section:not(#hny):not(#mine):not(:last-child)').forEach(x=>x.hidden=!!d.lite);document.querySelector('#main>section:last-child>p[dir]').hidden=!!d.lite;$('myname').textContent=v.name;$('mytext').textContent=d.text;
-$('shots').replaceChildren(...(d.photos.length?d.photos.map(src=>Object.assign(new Image(),{src,alt:''})):[Object.assign(document.createElement('div'),{className:'empty',textContent:'📷 صورنا هتيجي هنا'})]));
+$('shots').replaceChildren(...(d.photos.length?d.photos.map(src=>Object.assign(new Image(),{src,alt:''})):[Object.assign(document.createElement('div'),{className:'empty',textContent:'📷 صورنا هتيجي هنا'})].filter(()=>!d.lite)));
 for(const src of d.videos||[])$('shots').append(Object.assign(document.createElement('video'),{src,controls:true,playsInline:true}));
 const link=()=>{$('send').href='https://wa.me/'+d.wa+'?text='+encodeURIComponent('من '+v.name+':\n'+$('msg').value)};$('msg').oninput=link;link();
 if(d.lite)$('shots').before($('yt'));if(d.yt){$('song').hidden=true;const{id,start}=d.yt,box=$('yt');
